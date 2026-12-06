@@ -1102,40 +1102,46 @@
 
         var GYG_REVIEWS = [
           {
-            text: "We had a great experience on this private walking tour of Osaka. Our guide spoke excellent English and made it easy to learn about the city, its culture, and history. He took us through several interesting neighborhoods and areas that we likely would not have discovered on our own. The tour was well-paced, informative, and personalized to our interests. If you're looking for a friendly, knowledgeable guide who can help you explore Osaka beyond the typical tourist spots, we would definitely recommend this tour.",
+            fr: "Un merveilleux tour organisé par Xavier. Du début à la fin, Xavier nous a préparé un circuit personnalisé en prenant soin d'avoir demandé au préalable ce qui nous aimerions voir et faire. Au programme, plusieurs quartiers : quelques uns connus de tous et d'autres totalement cachés ! Un magnifique quartier avec ses petites ruelles et ses cafés qu'on pourrait croire réservés aux locaux nous a même permis d'acheter de beaux kimonos dans un magasin tenu par deux dames sympathiques et serviables pour quelques milliers de yens tout au plus. Nous tenons sincèrement à remercier Xavier pour son professionnalisme hors pair et nous ne pouvons que conseiller ses services !",
+            en: "A wonderful tour organised by Xavier. From start to finish, Xavier prepared a personalised tour for us, taking care to ask beforehand what we would like to see and do. On the programme, several neighbourhoods: some known to everyone and others completely hidden! A beautiful neighbourhood with its little alleys and cafés that you would think were reserved for locals even allowed us to buy beautiful kimonos in a shop run by two friendly and helpful ladies, for a few thousand yen at most. We sincerely want to thank Xavier for his outstanding professionalism and we can only recommend his services!",
+            name: "Dylan",
+            metaFr: "France · Décembre 2026",
+            metaEn: "France · December 2026"
+          },
+          {
+            fr: "Nous avons vécu une très belle expérience lors de cette visite privée à pied d'Osaka. Notre guide parlait un excellent anglais et nous a fait découvrir facilement la ville, sa culture et son histoire. Il nous a emmenés dans plusieurs quartiers et endroits intéressants que nous n'aurions probablement pas découverts par nous-mêmes. La visite était bien rythmée, instructive et adaptée à nos centres d'intérêt. Si vous cherchez un guide sympathique et compétent pour explorer Osaka au-delà des sites touristiques classiques, nous recommandons vivement cette visite.",
+            en: "We had a great experience on this private walking tour of Osaka. Our guide spoke excellent English and made it easy to learn about the city, its culture, and history. He took us through several interesting neighborhoods and areas that we likely would not have discovered on our own. The tour was well-paced, informative, and personalized to our interests. If you're looking for a friendly, knowledgeable guide who can help you explore Osaka beyond the typical tourist spots, we would definitely recommend this tour.",
             name: "David",
             metaFr: "États-Unis · Juin 2026",
             metaEn: "United States · June 2026"
           },
           {
-            text: "A great tour with a really nice guide! He showed us lots of things and took us to loads of places we would never have gone to on our own! He loves the place and makes you love it too! He is also a thoughtful and attentive guide.",
+            fr: "Une super visite avec un guide vraiment sympathique ! Il nous a montré plein de choses et emmenés dans des tas d'endroits où nous ne serions jamais allés par nous-mêmes ! Il adore cet endroit et il vous le fait aimer aussi ! C'est aussi un guide attentionné et prévenant.",
+            en: "A great tour with a really nice guide! He showed us lots of things and took us to loads of places we would never have gone to on our own! He loves the place and makes you love it too! He is also a thoughtful and attentive guide.",
             name: "Paméla Barret",
             metaFr: "France · Octobre 2026",
             metaEn: "France · October 2026"
           },
           {
-            text: "A nice tour of Osaka's shopping and culinary scene. The French live guide, Xavier, is very kind and friendly. He was eager to show us hidden streets and neighborhoods while personalizing the tour. I recommend this live guide.",
+            fr: "Une belle visite d'Osaka côté shopping et gastronomie. Le guide francophone, Xavier, est très gentil et sympathique. Il avait à cœur de nous montrer des rues et des quartiers cachés tout en personnalisant la visite. Je recommande ce guide.",
+            en: "A nice tour of Osaka's shopping and culinary scene. The French live guide, Xavier, is very kind and friendly. He was eager to show us hidden streets and neighborhoods while personalizing the tour. I recommend this live guide.",
             name: "Nathalie",
             metaFr: "France · Juillet 2026",
             metaEn: "France · July 2026"
           },
           {
-            text: "Very good. The tour was very interesting. Our guide Xavier did a good job.",
+            fr: "Très bien. La visite était très intéressante. Notre guide Xavier a fait du bon travail.",
+            en: "Very good. The tour was very interesting. Our guide Xavier did a good job.",
             name: "Holger",
             metaFr: "Allemagne · Juin 2026",
             metaEn: "Germany · June 2026"
           },
           {
-            text: "A great tour with a fantastic live guide! We recommend this private tour",
+            fr: "Une super visite avec un guide fantastique ! Nous recommandons cette visite privée.",
+            en: "A great tour with a fantastic live guide! We recommend this private tour",
             name: "Silvy",
             metaFr: "France · Août 2026",
             metaEn: "France · August 2026"
-          },
-          {
-            text: "Un merveilleux tour organisé par Xavier. Du début à la fin, Xavier nous a préparé un circuit personnalisé en prenant soin d'avoir demandé au préalable ce qui nous aimerions voir et faire. Au programme, plusieurs quartiers : quelques uns connus de tous et d'autres totalement cachés ! Un magnifique quartier avec ses petites ruelles et ses cafés qu'on pourrait croire réservés aux locaux nous a même permis d'acheter de beaux kimonos dans un magasin tenu par deux dames sympathiques et serviables pour quelques milliers de yens tout au plus. Nous tenons sincèrement à remercier Xavier pour son professionnalisme hors pair et nous ne pouvons que conseiller ses services !",
-            name: "Dylan",
-            metaFr: "France · Décembre 2026",
-            metaEn: "France · December 2026"
           }
         ];
 
@@ -1336,7 +1342,7 @@
           var gyg = document.getElementById("gyg-grid");
           gyg.innerHTML = "";
           GYG_REVIEWS.forEach(function(r){
-            gyg.appendChild(makeCard(5, "“" + r.text + "”", r.name, lang === "fr" ? r.metaFr : r.metaEn));
+            gyg.appendChild(makeCard(5, "“" + (lang === "fr" ? r.fr : r.en) + "”", r.name, lang === "fr" ? r.metaFr : r.metaEn));
           });
           var grid = document.getElementById("review-grid");
           grid.innerHTML = "";
