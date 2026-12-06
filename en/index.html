@@ -789,7 +789,7 @@
             <div class="price-box">
               <h3 data-i18n="pGTitle">Small-group tour — 3 h</h3>
               <p class="per" data-i18n="perPerson3">Price per person</p>
-              <div class="price-rows" id="prices-group"><div class="price-row"><span class="n">1 guest</span><span class="v">¥13,500/pers</span></div><div class="price-row"><span class="n">2 guests</span><span class="v">¥13,500/pers</span></div><div class="price-row"><span class="n">3 guests</span><span class="v">¥12,500/pers</span></div><div class="price-row"><span class="n">4 guests</span><span class="v">¥12,000/pers</span></div><div class="price-row"><span class="n">5 guests</span><span class="v">¥11,000/pers</span></div><div class="price-row"><span class="n">6 guests</span><span class="v">¥11,000/pers</span></div><div class="price-row"><span class="n">7 guests</span><span class="v">¥11,000/pers</span></div></div>
+              <div class="price-rows" id="prices-group"><div class="price-row"><span class="n">1 guest</span><span class="v">¥13,500</span></div><div class="price-row"><span class="n">2 guests</span><span class="v">¥13,500</span></div><div class="price-row"><span class="n">3 guests</span><span class="v">¥12,500</span></div><div class="price-row"><span class="n">4 guests</span><span class="v">¥12,000</span></div><div class="price-row"><span class="n">5 guests</span><span class="v">¥11,000</span></div><div class="price-row"><span class="n">6 guests</span><span class="v">¥11,000</span></div><div class="price-row"><span class="n">7 guests</span><span class="v">¥11,000</span></div></div>
             </div>
           </div>
           <p class="price-note" data-i18n="priceNote"><strong>Groups of 8 to 10:</strong> you pay the 7-guest rate. Food and drinks during the tour are at your own expense.</p>
@@ -1290,7 +1290,7 @@
           return n === 1 ? "1 guest" : n + " guests";
         }
         function renderPrices(){
-          [["prices-3h", PRICES_3H, 2], ["prices-4h", PRICES_4H, 2], ["prices-group", PRICES_GROUP, 1, true]].forEach(function(pair){
+          [["prices-3h", PRICES_3H, 2], ["prices-4h", PRICES_4H, 2], ["prices-group", PRICES_GROUP, 1]].forEach(function(pair){
             var box = document.getElementById(pair[0]);
             if (!box) return;
             box.innerHTML = "";

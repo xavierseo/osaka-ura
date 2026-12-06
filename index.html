@@ -1291,7 +1291,7 @@
           return n === 1 ? "1 guest" : n + " guests";
         }
         function renderPrices(){
-          [["prices-3h", PRICES_3H, 2], ["prices-4h", PRICES_4H, 2], ["prices-group", PRICES_GROUP, 1, true]].forEach(function(pair){
+          [["prices-3h", PRICES_3H, 2], ["prices-4h", PRICES_4H, 2], ["prices-group", PRICES_GROUP, 1]].forEach(function(pair){
             var box = document.getElementById(pair[0]);
             if (!box) return;
             box.innerHTML = "";
