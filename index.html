@@ -765,7 +765,7 @@
         </div>
 
         <div class="prices" id="tarifs">
-          <h2 style="font-size:clamp(23px,3vw,30px)" data-i18n="pricesTitle">Tarifs des visites privées</h2>
+          <h2 style="font-size:clamp(23px,3vw,30px)" data-i18n="pricesTitle">Tarifs des visites</h2>
           <p class="section-lead" style="margin-bottom:24px" data-i18n="pricesLead">Prix par personne, selon la taille de votre groupe. Plus vous êtes nombreux, plus le tarif par personne baisse.</p>
           <div class="price-grid">
             <div class="price-box">
@@ -777,6 +777,11 @@
               <h3 data-i18n="p4Title">Visite privée château — 4 h</h3>
               <p class="per" data-i18n="perPerson2">Prix par personne</p>
               <div class="price-rows" id="prices-4h"></div>
+            </div>
+            <div class="price-box">
+              <h3 data-i18n="pGTitle">Visite en petit groupe — 3 h</h3>
+              <p class="per" data-i18n="perPerson3">Prix par personne</p>
+              <div class="price-rows" id="prices-group"></div>
             </div>
           </div>
           <p class="price-note" data-i18n="priceNote"><strong>Groupes de 8 à 10 personnes :</strong> vous payez le tarif de 7 personnes. La nourriture et les boissons pendant la visite restent à votre charge.</p>
@@ -1083,6 +1088,7 @@
 
         var PRICES_3H = [16500, 13500, 11500, 10500, 9500, 9000];
         var PRICES_4H = [25000, 20000, 18000, 16000, 15000, 14000];
+        var PRICES_GROUP = [13500, 13500, 12500, 12000, 11000, 11000, 11000];
 
         var GYG_REVIEWS = [
           {
@@ -1180,10 +1186,10 @@
           t3Price: "Prices and dates on GetYourGuide",
           seePrices: "See the price list",
           seePrices2: "See the price list",
-          pricesTitle: "Private tour prices",
+          pricesTitle: "Tour prices",
           pricesLead: "Price per person, depending on your group size. The more of you there are, the lower the per-person price.",
-          p3Title: "Private tour — 3 h", p4Title: "Private castle tour — 4 h",
-          perPerson: "Price per person", perPerson2: "Price per person",
+          p3Title: "Private tour — 3 h", p4Title: "Private castle tour — 4 h", pGTitle: "Small-group tour — 3 h",
+          perPerson: "Price per person", perPerson2: "Price per person", perPerson3: "Price per person",
           priceNote: "<strong>Groups of 8 to 10:</strong> you pay the 7-guest rate. Food and drinks during the tour are at your own expense.",
           areasKicker: "What you will see",
           areasTitle: "The neighborhoods on the route",
@@ -1273,15 +1279,15 @@
           return n === 1 ? "1 guest" : n + " guests";
         }
         function renderPrices(){
-          [["prices-3h", PRICES_3H], ["prices-4h", PRICES_4H]].forEach(function(pair){
+          [["prices-3h", PRICES_3H, 2], ["prices-4h", PRICES_4H, 2], ["prices-group", PRICES_GROUP, 1, true]].forEach(function(pair){
             var box = document.getElementById(pair[0]);
             if (!box) return;
             box.innerHTML = "";
             pair[1].forEach(function(v, i){
               var row = document.createElement("div");
               row.className = "price-row";
-              var n = document.createElement("span"); n.className = "n"; n.textContent = personLabel(i + 2);
-              var val = document.createElement("span"); val.className = "v"; val.textContent = fmtPrice(v);
+              var n = document.createElement("span"); n.className = "n"; n.textContent = personLabel(i + pair[2]);
+              var val = document.createElement("span"); val.className = "v"; val.textContent = fmtPrice(v) + (pair[3] ? "/pers" : "");
               row.appendChild(n); row.appendChild(val);
               box.appendChild(row);
             });
