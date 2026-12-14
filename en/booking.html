@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book direct — Private tour in Osaka | Osaka Ura</title>
+<meta name="description" content="Direct booking request for a private tour in Osaka with Xavier, French and English speaking guide. Personal confirmation, then a secure payment link." />
+<link rel="canonical" href="https://osaka-ura.com/en/booking.html" />
+<link rel="alternate" hreflang="fr" href="https://osaka-ura.com/reservation.html" />
+<link rel="alternate" hreflang="en" href="https://osaka-ura.com/en/booking.html" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<style>
+  :root{--red:#CF3527;--navy:#1d2a4a;--ink:#222;--muted:#5a5a5a;--bg:#fff8f2;--card:#fff;--line:#e8ddd2}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .brand{font-weight:800;letter-spacing:.08em;color:var(--navy);text-decoration:none}
+  .lang a{color:var(--navy)}
+  h1{color:var(--navy);font-size:clamp(26px,5vw,38px);line-height:1.15;margin:18px 0 8px}
+  .lead{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px}
+  label{display:block;font-weight:600;margin:16px 0 6px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbbfab;border-radius:10px;font:inherit;background:#fff}
+  textarea{min-height:96px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .total{background:#fdf0ec;border:1px solid #f0c9c0;border-radius:12px;padding:14px 16px;margin-top:20px;font-size:18px}
+  .total strong{color:var(--red)}
+  .note{color:var(--muted);font-size:14px}
+  .err{color:#b00020;font-weight:600;min-height:1.2em}
+  button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:inherit;font-weight:700;cursor:pointer;margin-top:18px}
+  button:disabled{opacity:.55;cursor:wait}
+  footer{margin-top:34px;color:var(--muted);font-size:14px}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">OSAKA URA</a>
+    <span class="lang"><a href="../reservation.html">FR</a></span>
+  </header>
+  <h1>Book your private tour directly</h1>
+  <p class="lead">Send your request below. I reply personally to confirm the date and meeting point, then I send you a secure payment link. No payment is requested before my confirmation.</p>
+  <p class="note">Free cancellation up to 24 hours before the tour; within 24 hours or no-show, 50% of the amount is retained. The small-group tour is booked on <a href="https://gyg.me/PwGwLrDS" target="_blank" rel="noopener">GetYourGuide</a>.</p>
+
+  <div class="card">
+    <form id="booking-form" method="post" action="https://formsubmit.co/b69bdfc10b78f2f17c23e12c06c9ba13">
+      <label for="tour">Tour</label>
+      <select id="tour" name="tour" required>
+        <option value="Private tour — 3 h">Private tour — 3 h</option>
+        <option value="Private castle tour — 4 h">Private castle tour — 4 h (from 2 guests)</option>
+      </select>
+      <div class="row">
+        <div>
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required />
+        </div>
+        <div>
+          <label for="time">Starting time</label>
+          <select id="time" name="heure" required>
+            <option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option>
+            <option>13:00</option><option>14:00</option><option>15:00</option>
+          </select>
+        </div>
+      </div>
+      <p class="err" id="date-err" role="alert"></p>
+      <label for="guests">Number of guests</label>
+      <select id="guests" name="personnes" required>
+        <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+        <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+      </select>
+      <div class="total" id="total" aria-live="polite"></div>
+      <div class="row">
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="email">Your email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+      </div>
+      <label for="hotel">Hotel or preferred meeting point</label>
+      <input id="hotel" name="hotel_rdv" type="text" placeholder="Your hotel name and area, or a meeting place" />
+      <label for="message">Message (interests, questions, pace…)</label>
+      <textarea id="message" name="message"></textarea>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="_subject" value="Demande de réservation directe — Osaka Ura" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" id="f-prix-personne" name="prix_par_personne" value="" />
+      <input type="hidden" id="f-total" name="prix_total" value="" />
+      <button type="submit" id="submit">Send my request</button>
+      <p class="note" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <footer>
+    <a href="./">Home</a> · <a href="legal-notice.html">Legal notice</a> · <a href="../tokushoho.html">特定商取引法に基づく表記</a>
+  </footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var PRICES = {
+    "Private tour — 3 h": [21600,14850,12150,10350,9450,8550,8100],
+    "Private castle tour — 4 h": [null,22500,18000,16200,14400,13500,12600]
+  };
+  var CLOSED = ["2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-02","2027-01-21","2027-02-07","2027-03-18","2027-03-19","2027-03-20"];
+  var tour=document.getElementById("tour"), date=document.getElementById("date"),
+      guests=document.getElementById("guests"), total=document.getElementById("total"),
+      err=document.getElementById("date-err"), form=document.getElementById("booking-form"),
+      status=document.getElementById("status"), submit=document.getElementById("submit");
+  var q=new URLSearchParams(location.search).get("tour");
+  if(q==="4h") tour.selectedIndex=1;
+  var tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  date.min=tomorrow.toISOString().slice(0,10);
+  function yen(n){ return "¥"+n.toLocaleString("en-US"); }
+  function update(){
+    var g=parseInt(guests.value,10);
+    var per=PRICES[tour.value][Math.min(g,7)-1];
+    if(per===null){
+      total.innerHTML="The 4-hour castle tour is available <strong>from 2 guests</strong>.";
+      document.getElementById("f-prix-personne").value="";
+      document.getElementById("f-total").value="";
+      return false;
+    }
+    total.innerHTML="Total price: <strong>"+yen(per*g)+"</strong> ("+yen(per)+" per person × "+g+")";
+    document.getElementById("f-prix-personne").value=yen(per);
+    document.getElementById("f-total").value=yen(per*g);
+    return true;
+  }
+  function checkDate(){
+    if(date.value && CLOSED.indexOf(date.value)!==-1){
+      err.textContent="I am not available on that date. Please choose another day.";
+      return false;
+    }
+    err.textContent=""; return true;
+  }
+  [tour,guests].forEach(function(el){ el.addEventListener("change",update); });
+  date.addEventListener("change",checkDate);
+  update();
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!checkDate()){ date.focus(); return; }
+    if(!update()){ guests.focus(); return; }
+    status.textContent="Sending…"; submit.disabled=true;
+    var payload={};
+    new FormData(form).forEach(function(v,k){ payload[k]=v; });
+    payload._captcha="false";
+    fetch("https://formsubmit.co/ajax/b69bdfc10b78f2f17c23e12c06c9ba13",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    }).then(function(res){
+      if(!res.ok) throw new Error("formsubmit "+res.status);
+      status.textContent="Thank you — your request is on its way. I will reply personally as soon as I can to confirm.";
+      form.reset(); update();
+    }).catch(function(){
+      status.textContent="Sending failed. Please try again in a moment, or message me on Instagram @guide.osaka.";
+    }).finally(function(){ submit.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
