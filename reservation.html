@@ -30,6 +30,19 @@
   .err{color:#b00020;font-weight:600;min-height:1.2em}
   button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:inherit;font-weight:700;cursor:pointer;margin-top:18px}
   button:disabled{opacity:.55;cursor:wait}
+  .cal{border:1px solid #cbbfab;border-radius:12px;padding:14px;background:#fff;max-width:420px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .cal-title{font-weight:700;color:var(--navy);text-transform:capitalize}
+  .cal-nav{background:#fdf0ec;color:var(--navy);border:1px solid #f0c9c0;border-radius:999px;width:38px;height:38px;padding:0;margin:0;font-size:18px;line-height:1}
+  .cal-nav:disabled{opacity:.35;cursor:not-allowed}
+  .cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-dow span{font-size:12px;font-weight:700;color:var(--muted);padding:4px 0;text-transform:uppercase}
+  .cal-day{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 0;margin:0;font-weight:600}
+  .cal-day:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+  .cal-day:disabled{background:#f0ece6;color:#b3a99c;cursor:not-allowed;font-weight:400}
+  .cal-day.closed{text-decoration:line-through}
+  .cal-day.selected{background:var(--red);border-color:var(--red);color:#fff}
+  .cal-legend{color:var(--muted);font-size:13px;margin:8px 0 0}
   footer{margin-top:34px;color:var(--muted);font-size:14px}
   footer a{color:var(--navy)}
 </style>
@@ -51,11 +64,20 @@
         <option value="Visite privée — 3 h">Visite privée — 3 h</option>
         <option value="Visite privée château — 4 h">Visite privée château — 4 h (dès 2 personnes)</option>
       </select>
-      <div class="row">
-        <div>
-          <label for="date">Date</label>
-          <input id="date" name="date" type="date" required />
+      <label id="date-label">Date</label>
+      <div class="cal" id="calendar">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="cal-prev" aria-label="Mois précédent">‹</button>
+          <span class="cal-title" id="cal-title"></span>
+          <button type="button" class="cal-nav" id="cal-next" aria-label="Mois suivant">›</button>
         </div>
+        <div class="cal-dow"><span>lun</span><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="cal-legend">Jours grisés et barrés : non disponibles.</p>
+      </div>
+      <p class="note" id="date-chosen" aria-live="polite"></p>
+      <input type="hidden" id="date" name="date" value="" />
+      <div class="row">
         <div>
           <label for="time">Heure de départ</label>
           <select id="time" name="heure" required>
@@ -113,8 +135,6 @@
       status=document.getElementById("status"), submit=document.getElementById("submit");
   var q=new URLSearchParams(location.search).get("tour");
   if(q==="4h") tour.selectedIndex=1;
-  var tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
-  date.min=tomorrow.toISOString().slice(0,10);
   function yen(n){ return "¥"+n.toLocaleString("fr-FR").replace(/,/g," "); }
   function update(){
     var g=parseInt(guests.value,10);
@@ -130,19 +150,71 @@
     document.getElementById("f-total").value=yen(per*g);
     return true;
   }
+  var MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  var today=new Date(); today.setHours(0,0,0,0);
+  var viewY=today.getFullYear(), viewM=today.getMonth();
+  var minY=viewY, minM=viewM;
+  var maxDate=new Date(viewY,viewM+12,1), maxY=maxDate.getFullYear(), maxM=maxDate.getMonth();
+  var calGrid=document.getElementById("cal-grid"), calTitle=document.getElementById("cal-title"),
+      calPrev=document.getElementById("cal-prev"), calNext=document.getElementById("cal-next"),
+      dateChosen=document.getElementById("date-chosen");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function iso(y,m,d){ return y+"-"+pad(m+1)+"-"+pad(d); }
+  function renderCal(){
+    calTitle.textContent=MONTHS[viewM]+" "+viewY;
+    calPrev.disabled=(viewY===minY && viewM===minM);
+    calNext.disabled=(viewY===maxY && viewM===maxM);
+    calGrid.innerHTML="";
+    var first=new Date(viewY,viewM,1);
+    var offset=(first.getDay()+6)%7;
+    var days=new Date(viewY,viewM+1,0).getDate();
+    for(var i=0;i<offset;i++) calGrid.appendChild(document.createElement("span"));
+    for(var d=1;d<=days;d++){
+      (function(day){
+        var btn=document.createElement("button");
+        btn.type="button"; btn.className="cal-day"; btn.textContent=day;
+        var value=iso(viewY,viewM,day);
+        btn.dataset.date=value;
+        var thisDay=new Date(viewY,viewM,day);
+        var closed=CLOSED.indexOf(value)!==-1;
+        if(closed) btn.classList.add("closed");
+        if(thisDay<=today || closed) btn.disabled=true;
+        if(date.value===value) btn.classList.add("selected");
+        btn.setAttribute("aria-label",thisDay.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
+        btn.addEventListener("click",function(){
+          date.value=value; err.textContent="";
+          dateChosen.textContent="Date choisie : "+thisDay.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+          renderCal();
+        });
+        calGrid.appendChild(btn);
+      })(d);
+    }
+  }
+  calPrev.addEventListener("click",function(){
+    if(viewY===minY && viewM===minM) return;
+    viewM--; if(viewM<0){ viewM=11; viewY--; } renderCal();
+  });
+  calNext.addEventListener("click",function(){
+    if(viewY===maxY && viewM===maxM) return;
+    viewM++; if(viewM>11){ viewM=0; viewY++; } renderCal();
+  });
+  renderCal();
   function checkDate(){
-    if(date.value && CLOSED.indexOf(date.value)!==-1){
+    if(!date.value){
+      err.textContent="Choisissez une date dans le calendrier, s'il vous plaît.";
+      return false;
+    }
+    if(CLOSED.indexOf(date.value)!==-1){
       err.textContent="Je ne suis pas disponible à cette date. Choisissez un autre jour, s'il vous plaît.";
       return false;
     }
     err.textContent=""; return true;
   }
   [tour,guests].forEach(function(el){ el.addEventListener("change",update); });
-  date.addEventListener("change",checkDate);
   update();
   form.addEventListener("submit",function(e){
     e.preventDefault();
-    if(!checkDate()){ date.focus(); return; }
+    if(!checkDate()){ document.getElementById("calendar").scrollIntoView({behavior:"smooth",block:"center"}); return; }
     if(!update()){ guests.focus(); return; }
     status.textContent="Envoi en cours…"; submit.disabled=true;
     var payload={};
@@ -155,7 +227,7 @@
     }).then(function(res){
       if(!res.ok) throw new Error("formsubmit "+res.status);
       status.textContent="Merci, votre demande est bien partie. Je vous réponds personnellement dès que possible pour confirmer.";
-      form.reset(); update();
+      form.reset(); dateChosen.textContent=""; renderCal(); update();
     }).catch(function(){
       status.textContent="L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-moi sur Instagram @guide.osaka.";
     }).finally(function(){ submit.disabled=false; });
