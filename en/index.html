@@ -1370,6 +1370,14 @@
           document.title = lang === "fr"
             ? "Guide français à Osaka — Visites privées | Osaka Ura"
             : "French Private Guide in Osaka — Private Walking Tours | Osaka Ura";
+          var inEn = /\/en\//.test(location.pathname);
+          document.querySelectorAll('a[href*="reservation.html"], a[href*="booking.html"]').forEach(function(a){
+            var q = a.getAttribute("href").split("?")[1];
+            var suffix = q ? "?" + q : "";
+            a.setAttribute("href", lang === "en"
+              ? (inEn ? "booking.html" : "en/booking.html") + suffix
+              : (inEn ? "../reservation.html" : "reservation.html") + suffix);
+          });
           renderPrices();
           renderReviews();
         }
