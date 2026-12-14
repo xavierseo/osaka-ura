@@ -151,7 +151,9 @@
     return true;
   }
   var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var today=new Date(); today.setHours(0,0,0,0);
+  var japanNow=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+  var earliest=new Date(japanNow.getTime()+12*60*60*1000);
+  var today=new Date(japanNow); today.setHours(0,0,0,0);
   var viewY=today.getFullYear(), viewM=today.getMonth();
   var minY=viewY, minM=viewM;
   var maxDate=new Date(viewY,viewM+12,1), maxY=maxDate.getFullYear(), maxM=maxDate.getMonth();
@@ -178,13 +180,14 @@
         var thisDay=new Date(viewY,viewM,day);
         var closed=CLOSED.indexOf(value)!==-1;
         if(closed) btn.classList.add("closed");
-        if(thisDay<=today || closed) btn.disabled=true;
+        var lastSlot=new Date(viewY,viewM,day,15,0,0);
+        if(thisDay<today || closed || lastSlot<earliest) btn.disabled=true;
         if(date.value===value) btn.classList.add("selected");
         btn.setAttribute("aria-label",thisDay.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
         btn.addEventListener("click",function(){
           date.value=value; err.textContent="";
           dateChosen.textContent="Chosen date: "+thisDay.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-          renderCal();
+          renderCal(); filterTimes();
         });
         calGrid.appendChild(btn);
       })(d);
@@ -198,7 +201,21 @@
     if(viewY===maxY && viewM===maxM) return;
     viewM++; if(viewM>11){ viewM=0; viewY++; } renderCal();
   });
-  renderCal();
+  function filterTimes(){
+    var sel=document.getElementById("time");
+    if(!sel) return;
+    Array.prototype.forEach.call(sel.options,function(opt){
+      if(!date.value){ opt.disabled=false; return; }
+      var parts=date.value.split("-"), hm=opt.text.split(":");
+      var slot=new Date(+parts[0],+parts[1]-1,+parts[2],+hm[0],+hm[1],0);
+      opt.disabled=(slot<earliest);
+    });
+    if(sel.selectedOptions.length && sel.selectedOptions[0].disabled){
+      var first=Array.prototype.find.call(sel.options,function(o){return !o.disabled;});
+      if(first) sel.value=first.text;
+    }
+  }
+  renderCal(); filterTimes();
   function checkDate(){
     if(!date.value){
       err.textContent="Please choose a date in the calendar.";
@@ -207,6 +224,12 @@
     if(CLOSED.indexOf(date.value)!==-1){
       err.textContent="I am not available on that date. Please choose another day.";
       return false;
+    }
+    var sel=document.getElementById("time");
+    if(sel){
+      var parts=date.value.split("-"), hm=sel.value.split(":");
+      var slot=new Date(+parts[0],+parts[1]-1,+parts[2],+hm[0],+hm[1],0);
+      if(slot<earliest){ err.textContent="Please book at least 12 hours in advance. Choose a later time, please."; return false; }
     }
     err.textContent=""; return true;
   }
