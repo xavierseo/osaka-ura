@@ -911,6 +911,7 @@
             <div class="body">
               <h3>Namba</h3>
               <p data-i18n="a2">Namba, the beating heart of the city. Just nearby, Hōzenji Yokochō: a small hidden alley, a quiet corner in the middle of the bustle.</p>
+              <a class="area-link" data-dotonbori-link data-i18n="a2Link" href="neighbourhoods/dotonbori-namba.html">Discover Dotonbori and Namba →</a>
             </div>
           </article>
           <article class="area-card">
@@ -918,6 +919,7 @@
             <div class="body">
               <h3>Dotonbori</h3>
               <p data-i18n="a3">The canal, the neon signs and the Glico runner: Osaka's most famous face, and its street-food capital.</p>
+              <a class="area-link" data-dotonbori-link data-i18n="a3Link" href="neighbourhoods/dotonbori-namba.html">Discover Dotonbori and Namba →</a>
             </div>
           </article>
           <article class="area-card">
@@ -1253,6 +1255,8 @@
           a4: "The electric town: retro video games, manga, figurines and hidden cafés only regulars know.",
           a5Title: "Shinsekai · Tsutenkaku",
           a5: "Retro Osaka at the foot of the Tsutenkaku tower: kushikatsu, giant signs and an atmosphere from another era.",
+          a2Link: "Discover Dotonbori and Namba →",
+          a3Link: "Discover Dotonbori and Namba →",
           a5Link: "Discover Shinsekai →",
           a6Title: "Osaka Castle Park",
           a6: "Moats, stone walls and gardens around the castle — the grand finale of the 4-hour tour.",
@@ -1389,6 +1393,11 @@
             a.setAttribute("href", lang === "en"
               ? (inEn ? "neighbourhoods/shinsekai.html" : "en/neighbourhoods/shinsekai.html")
               : (inEn ? "../quartiers/shinsekai.html" : "quartiers/shinsekai.html"));
+          });
+          document.querySelectorAll("[data-dotonbori-link]").forEach(function(a){
+            a.setAttribute("href", lang === "en"
+              ? (inEn ? "neighbourhoods/dotonbori-namba.html" : "en/neighbourhoods/dotonbori-namba.html")
+              : (inEn ? "../quartiers/dotonbori-namba.html" : "quartiers/dotonbori-namba.html"));
           });
           renderPrices();
           renderReviews();
