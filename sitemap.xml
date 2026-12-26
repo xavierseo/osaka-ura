@@ -36,4 +36,16 @@
   <url>
     <loc>https://osaka-ura.com/tokushoho.html</loc>
   </url>
+  <url>
+    <loc>https://osaka-ura.com/quartiers/shinsekai.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://osaka-ura.com/quartiers/shinsekai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osaka-ura.com/en/neighbourhoods/shinsekai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osaka-ura.com/quartiers/shinsekai.html"/>
+  </url>
+  <url>
+    <loc>https://osaka-ura.com/en/neighbourhoods/shinsekai.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://osaka-ura.com/quartiers/shinsekai.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osaka-ura.com/en/neighbourhoods/shinsekai.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osaka-ura.com/quartiers/shinsekai.html"/>
+  </url>
 </urlset>

@@ -340,6 +340,8 @@
       .area-card .body{ padding:16px 20px 20px; }
       .area-card h3{ margin:0 0 5px; font-size:18.5px; color:var(--navy); }
       .area-card p{ margin:0; font-size:15px; color:var(--muted); }
+      .area-card .area-link{ display:inline-block; margin-top:12px; color:var(--red); font-weight:800; text-decoration:none; }
+      .area-card .area-link:hover{ text-decoration:underline; text-underline-offset:3px; }
       @media (max-width:900px){ .area-grid{ grid-template-columns:repeat(2,1fr); } }
       @media (max-width:600px){ .area-grid{ grid-template-columns:1fr; }
         /* Vignette Den Den Town (mobile) : bandeau plus haut pour montrer Mario entier */
@@ -930,6 +932,7 @@
             <div class="body">
               <h3 data-i18n="a5Title">Shinsekai · Tsutenkaku</h3>
               <p data-i18n="a5">Retro Osaka at the foot of the Tsutenkaku tower: kushikatsu, giant signs and an atmosphere from another era.</p>
+              <a class="area-link" data-shinsekai-link data-i18n="a5Link" href="neighbourhoods/shinsekai.html">Discover Shinsekai →</a>
             </div>
           </article>
           <article class="area-card">
@@ -1250,6 +1253,7 @@
           a4: "The electric town: retro video games, manga, figurines and hidden cafés only regulars know.",
           a5Title: "Shinsekai · Tsutenkaku",
           a5: "Retro Osaka at the foot of the Tsutenkaku tower: kushikatsu, giant signs and an atmosphere from another era.",
+          a5Link: "Discover Shinsekai →",
           a6Title: "Osaka Castle Park",
           a6: "Moats, stone walls and gardens around the castle — the grand finale of the 4-hour tour.",
           aboutKicker: "About",
@@ -1380,6 +1384,11 @@
             a.setAttribute("href", lang === "en"
               ? (inEn ? "booking.html" : "en/booking.html") + suffix
               : (inEn ? "../reservation.html" : "reservation.html") + suffix);
+          });
+          document.querySelectorAll("[data-shinsekai-link]").forEach(function(a){
+            a.setAttribute("href", lang === "en"
+              ? (inEn ? "neighbourhoods/shinsekai.html" : "en/neighbourhoods/shinsekai.html")
+              : (inEn ? "../quartiers/shinsekai.html" : "quartiers/shinsekai.html"));
           });
           renderPrices();
           renderReviews();
